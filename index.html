@@ -53,6 +53,7 @@ nav a[aria-current="page"]{opacity:1;border-color:var(--accent)}
 
 .btn{display:inline-flex;align-items:center;gap:.5em;font:700 1rem/1 var(--body);text-decoration:none;padding:.85em 1.3em;border:2px solid currentColor;border-radius:2px;cursor:pointer;background:none;color:inherit}
 .btn.primary{background:var(--gold);color:var(--accent-ink);border-color:#c9b576}
+.btn.sm{padding:.55em .9em;font-size:.9rem}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* hero */
@@ -203,7 +204,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
     <span class="label">One-make Suzuki Swift racing · Run by Genesis Motorsport</span>
     <h1>Super Swift <span class="gold-text">Series</span></h1>
     <p>Close racing in identical cars, built to one set of regulations, at Lakeside Park in Queensland.</p>
-    <div class="ctas"><a class="btn primary" href="#calendar">2027 calendar</a><a class="btn" href="#cars">Get a car</a></div>
+    <div class="ctas"><a class="btn primary" href="#enter">Enter a race</a><a class="btn" href="#calendar">2027 calendar</a><a class="btn" href="#cars">Get a car</a></div>
   </div></div>
 
   <section><div class="wrap cols">
@@ -450,13 +451,13 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
     <div class="table-wrap"><table class="timing">
       <thead><tr><th>No.</th><th>Date</th><th>Venue</th><th>Event</th><th>Entries</th></tr></thead>
       <tbody>
-        <tr><td class="rd">TT</td><td>Sat 30 Jan 2027</td><td>Lakeside Park</td><td>Test and tune</td><td><a href="#enter">Enter</a></td></tr>
-        <tr><td class="rd">1</td><td>Sat 20 Feb 2027</td><td>Lakeside Park</td><td>Race 1</td><td><a href="#enter">Enter</a></td></tr>
-        <tr><td class="rd">2</td><td>Sat 6 Mar 2027</td><td>Lakeside Park</td><td>Race 2</td><td><a href="#enter">Enter</a></td></tr>
-        <tr><td class="rd">3</td><td>Sat 3 Apr 2027</td><td>Lakeside Park</td><td>Race 3</td><td><a href="#enter">Enter</a></td></tr>
-        <tr><td class="rd">4</td><td>Sat 24 Apr 2027</td><td>Lakeside Park</td><td>Race 4</td><td><a href="#enter">Enter</a></td></tr>
-        <tr><td class="rd">5</td><td>Sat 15 May 2027</td><td>Lakeside Park</td><td>Race 5</td><td><a href="#enter">Enter</a></td></tr>
-        <tr><td class="rd">6</td><td>Sat 5 Jun 2027</td><td>Lakeside Park</td><td>Race 6</td><td><a href="#enter">Enter</a></td></tr>
+        <tr><td class="rd">TT</td><td>Sat 30 Jan 2027</td><td>Lakeside Park</td><td>Test and tune</td><td><a class="btn primary sm" href="#enter" data-event="Test and tune (Sat 30 Jan 2027)">Enter</a></td></tr>
+        <tr><td class="rd">1</td><td>Sat 20 Feb 2027</td><td>Lakeside Park</td><td>Race 1</td><td><a class="btn primary sm" href="#enter" data-event="Race 1 (Sat 20 Feb 2027)">Enter</a></td></tr>
+        <tr><td class="rd">2</td><td>Sat 6 Mar 2027</td><td>Lakeside Park</td><td>Race 2</td><td><a class="btn primary sm" href="#enter" data-event="Race 2 (Sat 6 Mar 2027)">Enter</a></td></tr>
+        <tr><td class="rd">3</td><td>Sat 3 Apr 2027</td><td>Lakeside Park</td><td>Race 3</td><td><a class="btn primary sm" href="#enter" data-event="Race 3 (Sat 3 Apr 2027)">Enter</a></td></tr>
+        <tr><td class="rd">4</td><td>Sat 24 Apr 2027</td><td>Lakeside Park</td><td>Race 4</td><td><a class="btn primary sm" href="#enter" data-event="Race 4 (Sat 24 Apr 2027)">Enter</a></td></tr>
+        <tr><td class="rd">5</td><td>Sat 15 May 2027</td><td>Lakeside Park</td><td>Race 5</td><td><a class="btn primary sm" href="#enter" data-event="Race 5 (Sat 15 May 2027)">Enter</a></td></tr>
+        <tr><td class="rd">6</td><td>Sat 5 Jun 2027</td><td>Lakeside Park</td><td>Race 6</td><td><a class="btn primary sm" href="#enter" data-event="Race 6 (Sat 5 Jun 2027)">Enter</a></td></tr>
         <tr><td class="rd">—</td><td>TBA</td><td>Lakeside Park</td><td>Later 2027 dates</td><td>To be announced</td></tr>
       </tbody>
     </table></div>
@@ -673,6 +674,10 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
     function age(){if(!dob.value)return null;var d=new Date(dob.value),r=new Date(2027,0,30),a=r.getFullYear()-d.getFullYear();if(r<new Date(r.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
     function upd(){rto.hidden=cls.value.indexOf("Academy")<0;var a=age();g.hidden=!(a!==null&&a<18)}
     cls.addEventListener("change",upd);dob.addEventListener("change",upd);
+    function tick(v){f.querySelectorAll('input[name="events"]').forEach(function(c){if(c.value===v)c.checked=true})}
+    document.querySelectorAll("a[data-event]").forEach(function(l){l.addEventListener("click",function(){tick(l.dataset.event)})});
+    var q=new URLSearchParams(location.search).get("event");
+    if(q)f.querySelectorAll('input[name="events"]').forEach(function(c){if(c.value.toLowerCase().replace(/ \(.*$/,"").replace(/ /g,"-")===q)c.checked=true});
     f.addEventListener("submit",function(e){
       e.preventDefault();var err=document.getElementById("e-err"),ok=document.getElementById("e-ok"),btn=document.getElementById("e-send");err.hidden=true;ok.hidden=true;
       var miss=[];f.querySelectorAll("[required]").forEach(function(el){if(el.closest("[hidden]"))return;if(el.type==="checkbox"?!el.checked:!el.value.trim())miss.push(el)});
