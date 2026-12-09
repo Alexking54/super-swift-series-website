@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The Super Swift Series: one-make Suzuki Swift racing at Lakeside Park, run by Genesis Motorsport.">
+<meta property="og:title" content="Super Swift Series">
+<meta property="og:image" content="img/race-81-leads.jpg">
+<link rel="icon" href="img/emblem.png">
+<title>Super Swift Series</title>
+<meta name="claude:search" content="Website for a one-make Suzuki Swift race series at a Queensland raceway. Visitors read the classes, driver requirements and technical rules, see the race calendar, browse race parts and send an enquiry. Dark motorsport look with gold and red accents and race photos.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: pit-wall timing screen on black, gold emblem and gold rule, condensed headings, mono "timing" labels. Hash-routed pages. */
+/* Brand: the race livery. Black ground, gold-to-bronze emblem, livery red as the second colour. Deliberately single dark theme to match the logo. */
+:root{
+  --bg:#0c0b0a; --surface:#161412; --fg:#efeadb; --muted:#a59d8a; --line:#2d2924;
+  --accent:#d9c07a; --accent-ink:#0c0b0a; --signal:#e2231a; --tbc-bg:#3a3014; --tbc-fg:#f3e6a4;
+  --hero-bg:#000000; --hero-fg:#efeadb;
+  --gold:linear-gradient(180deg,#f8f4aa 0%,#c9b576 50%,#977643 100%);
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.6 var(--body)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.95;letter-spacing:.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:900}
+h2{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:900}
+h3{font-size:1.6rem;font-weight:700}
+p{margin:0;max-width:65ch}
+.label{font:500 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.tbc{background:var(--tbc-bg);color:var(--tbc-fg);font:500 .7rem/1 var(--mono);padding:.25em .5em;border-radius:3px;letter-spacing:.06em;white-space:nowrap;vertical-align:middle}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--hero-bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hero-bg);color:var(--hero-fg);border-bottom:3px solid transparent;border-image:var(--gold) 1}
+header .wrap{display:flex;align-items:center;gap:24px;padding-block:14px;flex-wrap:wrap}
+.brand{font:900 1.5rem/1 var(--display);text-transform:uppercase;text-decoration:none;letter-spacing:.03em;display:flex;align-items:center;gap:10px}
+.emblem{width:38px;height:38px;display:block}
+.gold-text{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;font-weight:600;font-size:.95rem;padding:4px 0;border-bottom:2px solid transparent;opacity:.85}
+nav a:hover,nav a:focus-visible{opacity:1;border-color:var(--hero-fg)}
+nav a[aria-current="page"]{opacity:1;border-color:var(--accent)}
+
+.btn{display:inline-flex;align-items:center;gap:.5em;font:700 1rem/1 var(--body);text-decoration:none;padding:.85em 1.3em;border:2px solid currentColor;border-radius:2px;cursor:pointer;background:none;color:inherit}
+.btn.primary{background:var(--gold);color:var(--accent-ink);border-color:#c9b576}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-fg);position:relative;overflow:hidden}
+.hero .wrap{padding-block:72px 80px;display:grid;gap:28px}
+.hero::after{content:"";position:absolute;right:-120px;top:50%;width:520px;height:520px;max-width:none;transform:translateY(-50%);background:url(img/emblem.png) center/contain no-repeat;opacity:.22}
+.hero p{font-size:1.2rem;opacity:.85}
+.hero.photo-hero{background:#000 var(--img) center/cover no-repeat}
+.hero.photo-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.7) 45%,rgba(0,0,0,.15) 100%)}
+.hero.photo-hero::after{display:none}
+.hero.photo-hero .wrap{position:relative;padding-block:110px 120px}
+.hero .label{position:relative;z-index:1}
+.pic{width:100%;max-width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:4px solid var(--signal)}
+.door .pic{margin:-32px -32px 4px;width:calc(100% + 64px);max-width:none;aspect-ratio:16/9}
+.door{overflow:hidden}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.product{background:var(--surface);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;min-width:0}
+.product .img-soon{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;color:var(--muted);font:500 .8rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;border-bottom:4px solid var(--signal);background:repeating-linear-gradient(-45deg,transparent 0 14px,color-mix(in srgb,var(--line) 45%,transparent) 14px 15px)}
+.product .img-soon img{width:72px;height:72px;opacity:.5;display:block;margin:0 auto 12px}
+.product .body{padding:28px;display:grid;gap:14px;align-content:start}
+.product .price{font:900 2.2rem/1 var(--display);font-variant-numeric:tabular-nums}
+.product .avail{color:var(--fg);font-weight:600}
+.product .opt{display:grid;gap:6px;max-width:16rem;font-size:.9rem;color:var(--muted)}
+.product .actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.product .shot{aspect-ratio:4/3;width:100%;max-width:100%;display:block;object-fit:cover;border-bottom:4px solid var(--signal)}
+.product .shot.white{object-fit:contain;background:#fff;padding:12px}
+.product .thumbs{display:flex;gap:8px;padding:12px 28px 0}
+.product .thumbs button{padding:0;border:2px solid var(--line);background:none;cursor:pointer;width:64px;aspect-ratio:4/3;overflow:hidden}
+.product .thumbs button[aria-pressed="true"]{border-color:var(--accent)}
+.product .thumbs img{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.product{grid-template-rows:auto auto 1fr}
+.product > .body:only-of-type{grid-row:auto}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+@media (min-width:940px){.gallery{grid-template-columns:repeat(3,1fr)}.gallery img.feature{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;height:100%}}
+.hero .label{color:var(--accent)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero h1,.hero p,.ctas{position:relative;z-index:1;max-width:min(65ch,82%)}
+
+section{padding-block:72px}
+section + section{border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:12px;margin-bottom:36px}
+
+/* two audiences */
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.door{background:var(--surface);border:1px solid var(--line);padding:32px;display:grid;gap:16px;align-content:start;text-decoration:none;position:relative}
+.door::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--gold)}
+.door.race::before{background:var(--signal)}
+.door::before{z-index:1}
+.door ul{margin:0;padding-left:1.1em;color:var(--muted)}
+.door .go{font-weight:700}
+.door:hover{border-color:var(--fg)}
+
+/* lifecycle */
+.laps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:2px solid var(--fg)}
+.laps li{padding:22px 20px 0 0;display:grid;gap:8px;align-content:start}
+.laps .n{font:500 .8rem var(--mono);color:var(--muted)}
+.laps strong{font:700 1.35rem/1.05 var(--display);text-transform:uppercase}
+.laps p{color:var(--muted);font-size:.97rem}
+
+.photo{aspect-ratio:16/10;max-width:100%;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted);font:500 .8rem/1.4 var(--mono);background:repeating-linear-gradient(-45deg,transparent 0 14px,color-mix(in srgb,var(--line) 40%,transparent) 14px 15px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px;align-items:start}
+.cols > *{min-width:0}
+.stack{display:grid;gap:18px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checks li{padding-left:28px;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;background:var(--accent)}
+
+/* spec sheet */
+.spec{width:100%;border-collapse:collapse;font-size:.97rem}
+.spec th,.spec td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.spec th{font:500 .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);width:34%}
+.table-wrap{overflow-x:auto}
+
+/* calendar: timing sheet */
+.timing{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:560px}
+.timing th{font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:2px solid var(--fg)}
+.timing td{padding:16px 12px;border-bottom:1px solid var(--line)}
+.timing td.rd{font:900 1.8rem/1 var(--display);width:80px}
+.timing tr:hover td{background:var(--surface)}
+
+.faq{display:grid;gap:0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{font-weight:600;cursor:pointer}
+.faq details p{margin-top:10px;color:var(--muted)}
+
+.band{background:var(--gold);color:var(--accent-ink)}
+.band .wrap{padding-block:44px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.band h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+
+form{display:grid;gap:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
+input,select,textarea{font:inherit;padding:.7em .8em;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:2px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.note{font-size:.9rem;color:var(--muted)}
+.ok{border-left:4px solid var(--accent);padding:12px 16px;background:var(--surface)}
+.contact-card{background:var(--surface);border:1px solid var(--line);padding:28px;display:grid;gap:14px}
+.contact-card .v{font:600 1.15rem var(--body);user-select:all}
+
+footer{background:var(--hero-bg);color:var(--hero-fg);font-size:.92rem}
+footer .wrap{padding-block:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:28px}
+footer a{opacity:.8;text-decoration:none;display:block;padding:2px 0}
+footer a:hover{opacity:1;text-decoration:underline}
+footer .label{color:var(--accent);margin-bottom:10px;display:block}
+
+.draft-bar{background:var(--tbc-bg);color:var(--tbc-fg);font:500 .78rem/1.4 var(--mono)}
+.draft-bar .wrap{padding-block:8px}
+
+.page{display:block}
+.legal h3{margin-top:12px}
+.page[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.page{animation:in .35s ease-out}@keyframes in{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media (max-width:640px){.hero.photo-hero .wrap{padding-block:64px 72px}.hero.photo-hero::before{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.9))}.hero::after{width:300px;height:300px;right:-110px;opacity:.14}.hero h1,.hero p,.ctas{max-width:100%}nav{margin-left:0;width:100%}}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#series"><img class="emblem" src="img/emblem.png" alt=""><span>Super Swift <span class="gold-text">Series</span></span></a>
+    <nav aria-label="Main">
+      <a href="#series">The series</a>
+      <a href="#cars">Buy a race car</a>
+      <a href="#store">Store</a>
+      <a href="#calendar">Calendar</a>
+      <a href="#contact">Contact</a>
+      <a href="https://genesismotorsport.au/" target="_blank" rel="noopener">RTOs &amp; schools ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ SERIES ============ -->
+<div class="page" id="p-series" hidden>
+  <div class="hero photo-hero" style="--img:url(img/race-81-leads.jpg)"><div class="wrap">
+    <span class="label">One-make Suzuki Swift racing · Run by Genesis Motorsport</span>
+    <h1>Super Swift <span class="gold-text">Series</span></h1>
+    <p>Close racing in identical cars, built to one set of regulations, at Lakeside Park in Queensland.</p>
+    <div class="ctas"><a class="btn primary" href="#calendar">2027 calendar</a><a class="btn" href="#cars">Get a car</a></div>
+  </div></div>
+
+  <section><div class="wrap cols">
+    <div class="stack">
+      <span class="label">Classes</span>
+      <h2>Who's on the grid</h2>
+      <div class="table-wrap"><table class="spec">
+        <tr><th>Super Swift Academy Championship</th><td>Students only, racing cars built through the Genesis Motorsport RTO program. RTOs and schools can find out more at <a href="https://genesismotorsport.au/" target="_blank" rel="noopener">genesismotorsport.au</a>.</td></tr>
+        <tr><th>Super Swift Open Cup</th><td>Privateers only.</td></tr>
+      </table></div>
+    </div>
+    <img class="pic" src="img/racing-pair.jpg" alt="A Genesis Swift on track" loading="lazy">
+  </div></section>
+
+  <section><div class="wrap cols">
+    <div class="stack">
+      <span class="label">For competitors</span>
+      <h2>Rules &amp; documents</h2>
+      <ul class="checks">
+        <li><a href="regs/super-swift-series-technical-regulations.pdf" target="_blank" rel="noopener">Technical regulations (PDF, draft 0.7)</a></li>
+                <li>Control tyres: Dunlop Direzza ZIII or Hankook Ventus RS4, 195/50R15</li>
+        <li>Entries and fees: <a href="#contact">contact us</a></li>
+        <li>Sanctioned by RACERS (Racers Australia)</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <span class="label">Results</span>
+      <h2>Points table</h2>
+      <p class="note">Standings will be published here after each round, starting with Race 1 on 20 February 2027.</p>
+    </div>
+  </div></section>
+
+  <section id="drivers"><div class="wrap cols">
+    <div class="stack">
+      <span class="label">Driver requirements</span>
+      <h2>What you need to race</h2>
+      <ul class="checks">
+        <li>Minimum age 15</li>
+        <li>A RACERS Clubman licence, single-event or annual. You can apply at sign-on on the day (no cash accepted), and you need a RACERS account.</li>
+        <li>A helmet to AS/NZS 1698 or equivalent</li>
+        <li>Full-length clothing and enclosed shoes as the track minimum, plus any driver safety gear set out in the series regulations</li>
+        <li>Drivers under 18 need a parent or guardian to sign their consent</li>
+        <li>Student drivers enter through their RTO. See <a href="https://genesismotorsport.au/" target="_blank" rel="noopener">genesismotorsport.au</a>.</li>
+      </ul>
+      <p class="note">Licence prices and conditions are set by RACERS and Lakeside Park. Check with them before race day.</p>
+    </div>
+    <img class="pic" src="img/drivers-pair.jpg" alt="Drivers standing between cars 81 and 26" loading="lazy">
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="sec-head"><span class="label">Race day</span><h2>On the grid</h2></div>
+    <div class="gallery">
+      <img class="feature" src="img/car-26-street.jpg" alt="Car 26 in Genesis Motorsport livery parked on the Gold Coast street circuit" loading="lazy">
+      <img src="img/drivers-pair.jpg" alt="Drivers standing between cars 81 and 26" loading="lazy">
+      <img src="img/car-81.jpg" alt="Car 81 crossing the start line" loading="lazy">
+      <img src="img/race-corner.jpg" alt="Cars 26 and 81 racing through a corner" loading="lazy">
+      <img src="img/pit-lane.jpg" alt="Car 26 in pit lane" loading="lazy">
+      <img src="img/driver-trophy.jpg" alt="A driver with a trophy beside their Swift" loading="lazy">
+    </div>
+  </div></section>
+
+  <div class="band"><div class="wrap">
+    <h2>RTO or school? Your students can race too.</h2>
+    <a class="btn" href="https://genesismotorsport.au/" target="_blank" rel="noopener">Visit genesismotorsport.au ↗</a>
+  </div></div>
+</div>
+
+<!-- ============ CARS ============ -->
+<div class="page" id="p-cars" hidden>
+  <div class="hero photo-hero" style="--img:url(img/car-front.jpg)"><div class="wrap">
+    <span class="label">Race-ready or build-your-own</span>
+    <h1>Get a Super Swift</h1>
+    <p>Buy a complete car from us, or buy the kit and build your own to the series regulations.</p>
+    <div class="ctas"><a class="btn primary" href="#contact">Ask about available cars</a></div>
+  </div></div>
+
+  <section><div class="wrap split">
+    <div class="door">
+      <span class="label">Option A</span>
+      <h3>Complete race car</h3>
+      <p>Built and checked by Genesis, ready for the series.</p>
+      <p><strong>Price:</strong> from $9,000</p>
+    </div>
+    <div class="door race">
+      <span class="label">Option B</span>
+      <h3>Conversion kit</h3>
+      <p>Bring your own Swift. We supply every part needed to build to the regulations.</p>
+      <p><strong>Price:</strong> from $150</p>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="sec-head"><span class="label">Spec sheet</span><h2>What's in a Super Swift</h2><p class="note">A summary of the <a href="regs/super-swift-series-technical-regulations.pdf" target="_blank" rel="noopener">technical regulations (PDF)</a>. Where they differ, the regulations apply.</p></div>
+    <div class="table-wrap"><table class="spec">
+      <tr><th>Eligible cars</th><td>First generation (RS) 2004 to 2010 with the 1.5 litre engine, or second generation (AZG) 2010 to 2017 with the 1.4 litre engine. Manual or automatic. Swift Sport not eligible.</td></tr>
+      <tr><th>Safety</th><td>Safety cage with at least 6 mounting points, 5-point harness mounted to the cage, airbags removed. Cage specification as set out in the regulations.</td></tr>
+      <tr><th>Suspension</th><td>Standard factory suspension. A control package may be introduced.</td></tr>
+      <tr><th>Engine</th><td>Standard and unopened apart from normal maintenance. Standard ECU. Intake and exhaust free after the manifold.</td></tr>
+      <tr><th>Tyres</th><td>Control tyre, 195/50R15: Dunlop Direzza ZIII or Hankook Ventus RS4</td></tr>
+      <tr><th>Brakes</th><td>Standard calipers. Aftermarket rotors at factory size, and pads, lines and fluid are free.</td></tr>
+    </table></div>
+    <img class="pic" style="margin-top:28px;aspect-ratio:21/9" src="img/ws-cockpit.jpg" alt="Roll cage, race seat and harness inside a Swift" loading="lazy">
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="sec-head"><span class="label">Stock</span><h2>Cars for sale now</h2></div>
+    <div class="contact-card">
+      <p>No cars are listed right now. <a href="#contact">Contact us</a> to go on the list for the next one.</p>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ STORE ============ -->
+<div class="page" id="p-store" hidden>
+  <div class="hero"><div class="wrap">
+    <span class="label">Parts for the Super Swift Series</span>
+    <h1>Store</h1>
+    <p>Race parts from Genesis Motorsport. Send us an order enquiry and we'll confirm stock, payment and delivery.</p>
+  </div></div>
+  <section><div class="wrap">
+    <div class="products">
+      <article class="product">
+        <img class="shot" src="img/shop-cage-2.jpg" alt="Red Super Swift Series roll cage" loading="lazy">
+        <div class="thumbs" role="group" aria-label="Roll cage photos">
+          <button type="button" aria-pressed="true" data-src="img/shop-cage-2.jpg" data-alt="Red Super Swift Series roll cage"><img src="img/shop-cage-2.jpg" alt="Red cage"></button>
+          <button type="button" aria-pressed="false" data-src="img/shop-cage-1.jpg" data-alt="Roll cages in red, white and black"><img src="img/shop-cage-1.jpg" alt="Three cages"></button>
+          <button type="button" aria-pressed="false" data-src="img/shop-cage-3.jpg" data-alt="Roll cages in red, white and black, front view"><img src="img/shop-cage-3.jpg" alt="Three cages, front view"></button>
+        </div>
+        <div class="body">
+          <span class="label">Safety</span>
+          <h3>Super Swift Series roll cage</h3>
+          <p>A series-compliant roll cage, supplied with certification. It can be upgraded to National specification for Motorsport Australia events. If you need an upgraded cage, please enquire before you buy.</p>
+          <span class="price">$3,299.00</span>
+          <div class="actions"><a class="btn primary order" href="#contact" data-item="Super Swift Series roll cage">Enquire to order</a></div>
+        </div>
+      </article>
+      <article class="product">
+        <img class="shot white" src="img/shop-timer.jpg" alt="Revion race timer with antenna and USB cable" loading="lazy">
+        <div class="body">
+          <span class="label">Timing</span>
+          <h3>Revion race timer</h3>
+          <p>The standard timer for the Super Swift Series. It plugs into a USB port in the car, or into a USB to cigarette lighter adaptor.</p>
+          <p>Your times go to the Chequered app, currently exclusive to the Super Swift Series. The app gives you and your team sector times and comparisons across the field.</p>
+          <span class="price">$129.00</span>
+          <div class="actions"><a class="btn primary order" href="#contact" data-item="Revion race timer">Enquire to order</a></div>
+        </div>
+      </article>
+      <article class="product">
+        <img class="shot white" src="img/shop-harness.jpg" alt="5-point racing harness shown in blue, black and red" loading="lazy">
+        <div class="thumbs" role="group" aria-label="Harness colours">
+          <button type="button" aria-pressed="true" data-src="img/shop-harness.jpg" data-alt="5-point racing harness shown in blue, black and red"><img src="img/shop-harness.jpg" alt="All colours"></button>
+          <button type="button" aria-pressed="false" data-colour="Blue" data-src="img/shop-harness-blue.jpg" data-alt="Blue 5-point racing harness"><img src="img/shop-harness-blue.jpg" alt="Blue"></button>
+          <button type="button" aria-pressed="false" data-colour="Black" data-src="img/shop-harness-black.jpg" data-alt="Black 5-point racing harness"><img src="img/shop-harness-black.jpg" alt="Black"></button>
+          <button type="button" aria-pressed="false" data-colour="Red" data-src="img/shop-harness-red.jpg" data-alt="Red 5-point racing harness"><img src="img/shop-harness-red.jpg" alt="Red"></button>
+        </div>
+        <div class="body">
+          <span class="label">Safety</span>
+          <h3>5-point racing harness</h3>
+          <p>A 5-point harness set with twin individual shoulder belts, made from 3" polyester webbing with drop-forged steel hardware.</p>
+          <p>The shoulder belts adjust from 20" to 62" and the lap belt from 20" to 60". All belts use a pull-down lap design: pull the lap belts down and away from the centre latch and link buckle to tighten.</p>
+          <p class="avail">Available in blue, black or red.</p>
+          <span class="price">$149.00</span>
+          <label class="opt">Colour<select class="colour"><option value="">Choose a colour</option><option>Blue</option><option>Black</option><option>Red</option></select></label>
+          <div class="actions"><a class="btn primary order" href="#contact" data-item="5-point racing harness">Enquire to order</a></div>
+        </div>
+      </article>
+      <article class="product">
+        <img class="shot white" src="img/shop-seat-mount.jpg" alt="Black Genesis Motorsport X-frame seat mount" loading="lazy">
+        <div class="body">
+          <span class="label">Interior</span>
+          <h3>Super Swift seat mount</h3>
+          <p>Mounts a bucket seat to the factory seat mounts in both first and second generation Suzuki Swifts. Designed to fit most generic aftermarket slide rails.</p>
+          <span class="price">$109.00</span>
+          <div class="actions"><a class="btn primary order" href="#contact" data-item="Super Swift seat mount">Enquire to order</a></div>
+        </div>
+      </article>
+      <article class="product">
+        <img class="shot white" src="img/shop-boss-1.jpg" alt="Steering wheel boss kit with fitting ring, screws and horn button" loading="lazy">
+        <div class="thumbs" role="group" aria-label="Boss kit photos">
+          <button type="button" aria-pressed="true" data-src="img/shop-boss-1.jpg" data-alt="Steering wheel boss kit with fitting ring, screws and horn button"><img src="img/shop-boss-1.jpg" alt="Kit contents"></button>
+          <button type="button" aria-pressed="false" data-src="img/shop-boss-2.jpg" data-alt="Rear of the boss kit showing the spline"><img src="img/shop-boss-2.jpg" alt="Rear view"></button>
+          <button type="button" aria-pressed="false" data-src="img/shop-boss-3.jpg" data-alt="Side view of the boss kit"><img src="img/shop-boss-3.jpg" alt="Side view"></button>
+        </div>
+        <div class="body">
+          <span class="label">Interior</span>
+          <h3>Steering wheel boss kit</h3>
+          <p>Fits the Suzuki Swift models eligible for the Super Swift Series:</p>
+          <ul class="checks">
+            <li>First generation (RS), 2004 to 2010, 1.5 litre</li>
+            <li>Second generation (AZG), 2010 to 2017, 1.4 litre</li>
+          </ul>
+          <span class="price">$99.00</span>
+          <div class="actions"><a class="btn primary order" href="#contact" data-item="Steering wheel boss kit">Enquire to order</a></div>
+        </div>
+      </article>
+    </div>
+  </div></section>
+</div>
+
+<!-- ============ CALENDAR ============ -->
+<div class="page" id="p-calendar" hidden>
+  <div class="hero photo-hero" style="--img:url(img/on-track-wide.jpg)"><div class="wrap">
+    <span class="label">Super Swift Series · 2027</span>
+    <h1>Calendar</h1>
+    <p>A test and tune day in January, then six race rounds at Lakeside Park from February to June 2027. More dates to be announced.</p>
+  </div></div>
+  <section><div class="wrap">
+    <div class="sec-head"><span class="label">2027 season</span><h2>Lakeside Park 2027</h2></div>
+    <div class="table-wrap"><table class="timing">
+      <thead><tr><th>No.</th><th>Date</th><th>Venue</th><th>Event</th><th>Entries</th></tr></thead>
+      <tbody>
+        <tr><td class="rd">TT</td><td>Sat 30 Jan 2027</td><td>Lakeside Park</td><td>Test and tune</td><td>Enquire</td></tr>
+        <tr><td class="rd">1</td><td>Sat 20 Feb 2027</td><td>Lakeside Park</td><td>Race 1</td><td>Enquire</td></tr>
+        <tr><td class="rd">2</td><td>Sat 6 Mar 2027</td><td>Lakeside Park</td><td>Race 2</td><td>Enquire</td></tr>
+        <tr><td class="rd">3</td><td>Sat 3 Apr 2027</td><td>Lakeside Park</td><td>Race 3</td><td>Enquire</td></tr>
+        <tr><td class="rd">4</td><td>Sat 24 Apr 2027</td><td>Lakeside Park</td><td>Race 4</td><td>Enquire</td></tr>
+        <tr><td class="rd">5</td><td>Sat 15 May 2027</td><td>Lakeside Park</td><td>Race 5</td><td>Enquire</td></tr>
+        <tr><td class="rd">6</td><td>Sat 5 Jun 2027</td><td>Lakeside Park</td><td>Race 6</td><td>Enquire</td></tr>
+        <tr><td class="rd">—</td><td>TBA</td><td>Lakeside Park</td><td>Later 2027 dates</td><td>To be announced</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+</div>
+
+<!-- ============ CONTACT ============ -->
+<div class="page" id="p-contact" hidden>
+  <div class="hero"><div class="wrap">
+    <span class="label">Talk to the team</span>
+    <h1>Contact</h1>
+    <p>Questions about racing, cars, parts or sponsorship. RTOs and schools, please contact us through <a href="https://genesismotorsport.au/" target="_blank" rel="noopener">genesismotorsport.au</a>.</p>
+  </div></div>
+  <section><div class="wrap cols">
+    <form id="enquiry" novalidate data-recipient="info@superswift.racing">
+      <div class="row">
+        <label for="f-name">Name<input id="f-name" required></label>
+        <label for="f-email">Email<input id="f-email" type="email" required></label>
+      </div>
+      <div class="row">
+        <label for="f-phone">Phone<input id="f-phone" type="tel"></label>
+        <label for="f-type">I'm enquiring about
+          <select id="f-type">
+            <option>Racing in the Super Swift Series</option>
+            <option>Buying a race car or kit</option>
+            <option>Ordering from the store</option>
+            <option>Sponsorship</option>
+            <option>Something else</option>
+          </select>
+        </label>
+      </div>
+      <label for="f-org">Organisation (optional)<input id="f-org"></label>
+      <label for="f-msg">Message<textarea id="f-msg"></textarea></label>
+      <div><button class="btn primary" type="submit">Send enquiry</button></div>
+      <p class="ok" id="f-ok" hidden>This is a preview, so nothing was sent. On the live site this form will go to info@superswift.racing.</p>
+    </form>
+    <div class="stack"><img class="pic" src="img/driver-trophy.jpg" alt="A driver with a trophy" loading="lazy"><div class="contact-card">
+      <span class="label">Email</span><span class="v">info@superswift.racing</span>
+      <span class="label">Phone</span><span class="v">+61 7 5623 3330</span>
+      <span class="label">Based on</span><span class="v">the Gold Coast, QLD</span>
+      <span class="label">Follow</span><span class="v"><a href="https://www.facebook.com/p/Genesis-Motorsport-Australia-61568478346973/" target="_blank" rel="noopener">Genesis Motorsport Australia on Facebook</a></span>
+    </div></div>
+  </div></section>
+</div>
+
+<!-- ============ PRIVACY ============ -->
+<div class="page" id="p-privacy" hidden>
+  <div class="hero"><div class="wrap">
+    <span class="label">Updated December 2026</span>
+    <h1>Privacy policy</h1>
+    <p>How Genesis Motorsport, which runs the Super Swift Series, collects, uses and looks after your personal information.</p>
+  </div></div>
+  <section><div class="wrap stack legal">
+        <h3>Who we are</h3>
+    <p>Genesis Motorsport ("we", "us") is based on the Gold Coast, Queensland. We supply Suzuki Swift race car programs to registered training organisations and run the Super Swift Series. We handle personal information in line with the Australian Privacy Principles in the Privacy Act 1988 (Cth).</p>
+    <h3>What we collect</h3>
+    <ul class="checks">
+      <li>Contact details you give us: your name, email, phone number and organisation, and the content of your enquiry.</li>
+      <li>Competitor details for the Super Swift Series: name, age, emergency contact, licence details and car details.</li>
+      <li>For students in an RTO program, only the details the RTO gives us to run the program and any series entry.</li>
+      <li>Photos and video taken at events and training sessions.</li>
+    </ul>
+    <h3>How we use it</h3>
+    <p>We use your information to answer enquiries, quote and deliver the RTO program, run series events and results, keep people safe at events, and send updates you have asked for. We do not sell your information.</p>
+    <h3>Who we share it with</h3>
+    <p>We only share what is needed: with the RTO you are enrolled with, with event organisers, Lakeside Park and RACERS for event entry and licensing, and with service providers who host our website and email. Some of these providers may store data outside Australia.</p>
+    <h3>Photos at events</h3>
+    <p>We may use event and workshop photos on this website and our social media. We get consent before publishing photos of students under 18. If you would like a photo of yourself or your child removed, contact us and we will take it down.</p>
+    <h3>This website</h3>
+    <p>This website does not use advertising or tracking cookies. Our hosting provider may keep standard server logs, such as IP addresses, for security.</p>
+    <h3>Keeping it secure</h3>
+    <p>We take reasonable steps to protect your information from misuse, loss and unauthorised access, and we delete it when we no longer need it.</p>
+    <h3>Access, correction and complaints</h3>
+    <p>You can ask to see or correct the information we hold about you by contacting us at info@superswift.racing or +61 7 5623 3330. If you have a complaint, contact us first and we will respond within 30 days. If you are not satisfied, you can contact the Office of the Australian Information Commissioner at oaic.gov.au.</p>
+  </div></section>
+</div>
+
+</main>
+
+<footer><div class="wrap">
+  <div><span class="label">Super Swift Series</span><p>One-make Suzuki Swift racing at Lakeside Park, run by Genesis Motorsport.</p></div>
+  <div><span class="label">Racing</span><a href="#series">The series</a><a href="#cars">Buy a race car</a><a href="#store">Store</a><a href="regs/super-swift-series-technical-regulations.pdf" target="_blank" rel="noopener">Technical regulations</a><a href="https://genesismotorsport.au/" target="_blank" rel="noopener">RTOs &amp; schools ↗</a></div>
+  <div><span class="label">Info</span><a href="#calendar">Calendar</a><a href="#contact">Contact</a><a href="#privacy">Privacy policy</a><a href="https://www.facebook.com/p/Genesis-Motorsport-Australia-61568478346973/" target="_blank" rel="noopener">Facebook</a></div>
+  <div><span class="label">Contact</span><p>info@superswift.racing<br>+61 7 5623 3330</p><p style="margin-top:10px;opacity:.7">© 2026 Genesis Motorsport</p></div>
+</div></footer>
+
+<script>
+(function(){
+  var pages=["series","cars","store","calendar","contact","privacy"];
+  function show(){
+    var h=(location.hash||"#series").slice(1); if(h==="drivers"){h="series"} if(pages.indexOf(h)<0) h="series";
+    pages.forEach(function(p){document.getElementById("p-"+p).hidden=(p!==h)});
+    document.querySelectorAll("nav a").forEach(function(a){
+      if(a.getAttribute("href")==="#"+h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener("hashchange",show); show();
+  document.querySelectorAll(".thumbs button").forEach(function(b){b.addEventListener("click",function(){
+    var main=b.closest(".product").querySelector(".shot");main.src=b.dataset.src;main.alt=b.dataset.alt;
+    b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    var c=b.closest(".product").querySelector("select.colour");if(c&&b.dataset.colour)c.value=b.dataset.colour;
+  })});
+  document.querySelectorAll("select.colour").forEach(function(s){s.addEventListener("change",function(){
+    var b=s.closest(".product").querySelector('.thumbs button[data-colour="'+s.value+'"]');if(b)b.click();
+  })});
+  document.querySelectorAll("a.order").forEach(function(a){a.addEventListener("click",function(){
+    var t=document.getElementById("f-type"),m=document.getElementById("f-msg");
+    t.value="Ordering from the store";
+    var c=a.closest(".product").querySelector("select.colour"),item=a.getAttribute("data-item")+(c?(c.value?" in "+c.value.toLowerCase():" (colour: please specify blue, black or red)"):"");
+    if(!m.value||m.value.indexOf("I'd like to order: ")===0) m.value="I'd like to order: "+item;
+  })});
+  document.getElementById("enquiry").addEventListener("submit",function(e){
+    e.preventDefault(); document.getElementById("f-ok").hidden=false;
+  });
+})();
+</script>
+
+</body>
+</html>
