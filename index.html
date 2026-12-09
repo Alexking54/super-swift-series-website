@@ -69,7 +69,7 @@ nav a[aria-current="page"]{opacity:1;border-color:var(--accent)}
 .door .pic{margin:-32px -32px 4px;width:calc(100% + 64px);max-width:none;aspect-ratio:16/9}
 .door{overflow:hidden}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
-.product{background:var(--surface);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;min-width:0}
+.product{scroll-margin-top:90px;background:var(--surface);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;min-width:0}
 .product .img-soon{aspect-ratio:4/3;display:grid;place-items:center;text-align:center;color:var(--muted);font:500 .8rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;border-bottom:4px solid var(--signal);background:repeating-linear-gradient(-45deg,transparent 0 14px,color-mix(in srgb,var(--line) 45%,transparent) 14px 15px)}
 .product .img-soon img{width:72px;height:72px;opacity:.5;display:block;margin:0 auto 12px}
 .product .body{padding:28px;display:grid;gap:14px;align-content:start}
@@ -363,7 +363,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
           <div class="actions"><a class="btn primary" href="https://buy.stripe.com/aFabJ2bhggvX1Q11labjW03" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="5-point racing harness">Ask a question</a></div>
         </div>
       </article>
-      <article class="product">
+      <article class="product" id="seat-mount">
         <img class="shot white" src="img/shop-seat-mount.jpg" alt="Black Genesis Motorsport X-frame seat mount" loading="lazy">
         <div class="body">
           <span class="label">Interior</span>
@@ -371,6 +371,16 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
           <p>Mounts a bucket seat to the factory seat mounts in both first and second generation Suzuki Swifts. Designed to fit most generic aftermarket slide rails.</p>
           <span class="price">$109.00</span>
           <div class="actions"><a class="btn primary" href="https://buy.stripe.com/3cIeVe0CCcfHbqB5BqbjW01" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="Super Swift seat mount">Ask a question</a></div>
+        </div>
+      </article>
+      <article class="product">
+        <img class="shot white" src="img/shop-seat-sliders.jpg" alt="Pair of black seat slider rails with adjuster handle" loading="lazy">
+        <div class="body">
+          <span class="label">Interior</span>
+          <h3>Seat sliders</h3>
+          <p>A pair of seat slider rails with adjuster handle. Compatible with the <a href="#store" class="jump" data-target="seat-mount">Super Swift seat mount</a>.</p>
+          <span class="price">$79.00</span>
+          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/8x25kE0CC0wZ66h5BqbjW05" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="Seat sliders">Ask a question</a></div>
         </div>
       </article>
       <article class="product">
@@ -524,6 +534,11 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
     window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",show); show();
+  document.querySelectorAll("a.jump").forEach(function(a){a.addEventListener("click",function(e){
+    var t=document.getElementById(a.dataset.target);if(!t)return;
+    if(location.hash===a.getAttribute("href")){e.preventDefault();t.scrollIntoView({behavior:"smooth",block:"start"})}
+    else setTimeout(function(){t.scrollIntoView({block:"start"})},50);
+  })});
   document.querySelectorAll(".thumbs button").forEach(function(b){b.addEventListener("click",function(){
     var main=b.closest(".product").querySelector(".shot");main.src=b.dataset.src;main.alt=b.dataset.alt;
     b.parentNode.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
