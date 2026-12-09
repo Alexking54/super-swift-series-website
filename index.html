@@ -149,6 +149,12 @@ label{display:grid;gap:6px;font-weight:600;font-size:.95rem}
 input,select,textarea{font:inherit;padding:.7em .8em;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:2px;width:100%}
 textarea{min-height:120px;resize:vertical}
 .note{font-size:.9rem;color:var(--muted)}
+fieldset{border:1px solid var(--line);padding:20px;margin:0;display:grid;gap:16px;min-width:0}
+legend{font:700 1.05rem var(--body);padding:0 8px}
+.tick{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.tick input{width:auto;margin-top:.3em;flex:none}
+.ticks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.err{border-left:4px solid #e31e24;padding:12px 16px;background:var(--surface)}
 .ok{border-left:4px solid var(--accent);padding:12px 16px;background:var(--surface)}
 .contact-card{background:var(--surface);border:1px solid var(--line);padding:28px;display:grid;gap:14px}
 .contact-card .v{font:600 1.15rem var(--body);user-select:all}
@@ -182,6 +188,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
       <a href="#cars">Buy a race car</a>
       <a href="#store">Store</a>
       <a href="#calendar">Calendar</a>
+      <a href="#enter">Enter</a>
       <a href="#contact">Contact</a>
       <a href="https://genesismotorsport.au/" target="_blank" rel="noopener">RTOs &amp; schools ↗</a>
     </nav>
@@ -218,7 +225,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
       <ul class="checks">
         <li><a href="regs/super-swift-series-technical-regulations.pdf" target="_blank" rel="noopener">Technical regulations (PDF, draft 0.7)</a></li>
                 <li>Control tyres: Dunlop Direzza ZIII or Hankook Ventus RS4, 195/50R15</li>
-        <li>Entries and fees: <a href="#contact">contact us</a></li>
+        <li>Entries: <a href="#enter">online entry form</a></li>
         <li>Sanctioned by RACERS (Racers Australia)</li>
       </ul>
     </div>
@@ -443,16 +450,108 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
     <div class="table-wrap"><table class="timing">
       <thead><tr><th>No.</th><th>Date</th><th>Venue</th><th>Event</th><th>Entries</th></tr></thead>
       <tbody>
-        <tr><td class="rd">TT</td><td>Sat 30 Jan 2027</td><td>Lakeside Park</td><td>Test and tune</td><td>Enquire</td></tr>
-        <tr><td class="rd">1</td><td>Sat 20 Feb 2027</td><td>Lakeside Park</td><td>Race 1</td><td>Enquire</td></tr>
-        <tr><td class="rd">2</td><td>Sat 6 Mar 2027</td><td>Lakeside Park</td><td>Race 2</td><td>Enquire</td></tr>
-        <tr><td class="rd">3</td><td>Sat 3 Apr 2027</td><td>Lakeside Park</td><td>Race 3</td><td>Enquire</td></tr>
-        <tr><td class="rd">4</td><td>Sat 24 Apr 2027</td><td>Lakeside Park</td><td>Race 4</td><td>Enquire</td></tr>
-        <tr><td class="rd">5</td><td>Sat 15 May 2027</td><td>Lakeside Park</td><td>Race 5</td><td>Enquire</td></tr>
-        <tr><td class="rd">6</td><td>Sat 5 Jun 2027</td><td>Lakeside Park</td><td>Race 6</td><td>Enquire</td></tr>
+        <tr><td class="rd">TT</td><td>Sat 30 Jan 2027</td><td>Lakeside Park</td><td>Test and tune</td><td><a href="#enter">Enter</a></td></tr>
+        <tr><td class="rd">1</td><td>Sat 20 Feb 2027</td><td>Lakeside Park</td><td>Race 1</td><td><a href="#enter">Enter</a></td></tr>
+        <tr><td class="rd">2</td><td>Sat 6 Mar 2027</td><td>Lakeside Park</td><td>Race 2</td><td><a href="#enter">Enter</a></td></tr>
+        <tr><td class="rd">3</td><td>Sat 3 Apr 2027</td><td>Lakeside Park</td><td>Race 3</td><td><a href="#enter">Enter</a></td></tr>
+        <tr><td class="rd">4</td><td>Sat 24 Apr 2027</td><td>Lakeside Park</td><td>Race 4</td><td><a href="#enter">Enter</a></td></tr>
+        <tr><td class="rd">5</td><td>Sat 15 May 2027</td><td>Lakeside Park</td><td>Race 5</td><td><a href="#enter">Enter</a></td></tr>
+        <tr><td class="rd">6</td><td>Sat 5 Jun 2027</td><td>Lakeside Park</td><td>Race 6</td><td><a href="#enter">Enter</a></td></tr>
         <tr><td class="rd">—</td><td>TBA</td><td>Lakeside Park</td><td>Later 2027 dates</td><td>To be announced</td></tr>
       </tbody>
     </table></div>
+  </div></section>
+</div>
+
+<!-- ============ ENTER ============ -->
+<div class="page" id="p-enter" hidden>
+  <div class="hero"><div class="wrap">
+    <span class="label">Super Swift Series · 2027</span>
+    <h1>Enter a race</h1>
+    <p>Fill in this form to enter the 2027 Super Swift Series at Lakeside Park. We'll check your entry and email you to confirm your place and entry fees. Drivers must be at least 15 and hold a current RACERS Clubman licence.</p>
+  </div></div>
+  <section><div class="wrap">
+    <form id="entry" novalidate data-recipient="info@superswift.racing" style="max-width:860px">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <fieldset><legend>Class</legend>
+        <label for="e-class">Which class are you entering?
+          <select id="e-class" name="class" required>
+            <option value="">Choose a class</option>
+            <option>Super Swift Academy Championship (students)</option>
+            <option>Super Swift Open Cup (privateers)</option>
+          </select>
+        </label>
+        <label for="e-rto" id="e-rto-wrap" hidden>RTO or school you're enrolled with<input id="e-rto" name="rto"></label>
+      </fieldset>
+      <fieldset><legend>Driver</legend>
+        <div class="row">
+          <label for="e-name">Full name<input id="e-name" name="name" autocomplete="name" required></label>
+          <label for="e-dob">Date of birth<input id="e-dob" name="date_of_birth" type="date" required></label>
+        </div>
+        <div class="row">
+          <label for="e-email">Email<input id="e-email" name="email" type="email" autocomplete="email" required></label>
+          <label for="e-phone">Mobile<input id="e-phone" name="phone" type="tel" autocomplete="tel" required></label>
+        </div>
+        <div class="row">
+          <label for="e-suburb">Suburb<input id="e-suburb" name="suburb" autocomplete="address-level2"></label>
+          <label for="e-state">State
+            <select id="e-state" name="state"><option>QLD</option><option>NSW</option><option>VIC</option><option>SA</option><option>WA</option><option>TAS</option><option>NT</option><option>ACT</option></select>
+          </label>
+        </div>
+        <div class="row">
+          <label for="e-licence">RACERS licence number<input id="e-licence" name="licence_number" required></label>
+          <label for="e-expiry">Licence expiry<input id="e-expiry" name="licence_expiry" type="date" required></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Car</legend>
+        <div class="row">
+          <label for="e-gen">Swift model
+            <select id="e-gen" name="car_model" required>
+              <option value="">Choose a model</option>
+              <option>Gen 1 (RS), 2004 to 2010, 1.5 litre</option>
+              <option>Gen 2 (AZG), 2010 to 2017, 1.4 litre</option>
+            </select>
+          </label>
+          <label for="e-num">Preferred race number<input id="e-num" name="race_number" inputmode="numeric"></label>
+        </div>
+        <label for="e-car">Car details (colour, VIN or anything we should know, optional)<input id="e-car" name="car_details"></label>
+      </fieldset>
+      <fieldset><legend>Events</legend>
+        <p class="note" style="margin:0">Tick each event you want to enter.</p>
+        <div class="ticks">
+          <label class="tick"><input type="checkbox" name="events" value="Test and tune (Sat 30 Jan 2027)"> Test and tune, Sat 30 Jan 2027</label>
+          <label class="tick"><input type="checkbox" name="events" value="Race 1 (Sat 20 Feb 2027)"> Race 1, Sat 20 Feb 2027</label>
+          <label class="tick"><input type="checkbox" name="events" value="Race 2 (Sat 6 Mar 2027)"> Race 2, Sat 6 Mar 2027</label>
+          <label class="tick"><input type="checkbox" name="events" value="Race 3 (Sat 3 Apr 2027)"> Race 3, Sat 3 Apr 2027</label>
+          <label class="tick"><input type="checkbox" name="events" value="Race 4 (Sat 24 Apr 2027)"> Race 4, Sat 24 Apr 2027</label>
+          <label class="tick"><input type="checkbox" name="events" value="Race 5 (Sat 15 May 2027)"> Race 5, Sat 15 May 2027</label>
+          <label class="tick"><input type="checkbox" name="events" value="Race 6 (Sat 5 Jun 2027)"> Race 6, Sat 5 Jun 2027</label>
+        </div>
+      </fieldset>
+      <fieldset><legend>Emergency contact</legend>
+        <div class="row">
+          <label for="e-ec-name">Name<input id="e-ec-name" name="emergency_contact" required></label>
+          <label for="e-ec-phone">Phone<input id="e-ec-phone" name="emergency_phone" type="tel" required></label>
+        </div>
+      </fieldset>
+      <fieldset id="e-guardian" hidden><legend>Parent or guardian (drivers under 18)</legend>
+        <div class="row">
+          <label for="e-g-name">Name<input id="e-g-name" name="guardian_name"></label>
+          <label for="e-g-phone">Phone<input id="e-g-phone" name="guardian_phone" type="tel"></label>
+        </div>
+        <label for="e-g-email">Email<input id="e-g-email" name="guardian_email" type="email"></label>
+        <label class="tick"><input type="checkbox" id="e-g-ok" name="guardian_consent" value="Yes"> I am the parent or guardian of this driver and I consent to them entering the Super Swift Series.</label>
+      </fieldset>
+      <fieldset><legend>Declaration</legend>
+        <label class="tick"><input type="checkbox" id="e-d1" name="read_regulations" value="Yes" required> I have read the <a href="regs/super-swift-series-technical-regulations.pdf" target="_blank" rel="noopener">technical regulations</a> and my car will comply at scrutineering.</label>
+        <label class="tick"><input type="checkbox" id="e-d2" name="accepts_risk" value="Yes" required> I understand motor racing is dangerous, and I will follow the directions of officials and the rules of the event.</label>
+        <label for="e-msg">Anything else we should know? (optional)<textarea id="e-msg" name="message"></textarea></label>
+      </fieldset>
+      <p class="err" id="e-err" hidden></p>
+      <div><button class="btn primary" type="submit" id="e-send">Submit entry</button></div>
+      <p class="ok" id="e-ok" hidden></p>
+      <p class="note">Your details are handled under our <a href="#privacy">privacy policy</a>.</p>
+    </form>
   </div></section>
 </div>
 
@@ -532,13 +631,13 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
 <footer><div class="wrap">
   <div><span class="label">Super Swift Series</span><p>One-make Suzuki Swift racing at Lakeside Park, run by Genesis Motorsport.</p></div>
   <div><span class="label">Racing</span><a href="#series">The series</a><a href="#cars">Buy a race car</a><a href="#store">Store</a><a href="regs/super-swift-series-technical-regulations.pdf" target="_blank" rel="noopener">Technical regulations</a><a href="https://genesismotorsport.au/" target="_blank" rel="noopener">RTOs &amp; schools ↗</a></div>
-  <div><span class="label">Info</span><a href="#calendar">Calendar</a><a href="#contact">Contact</a><a href="#privacy">Privacy policy</a><a href="https://www.facebook.com/p/Genesis-Motorsport-Australia-61568478346973/" target="_blank" rel="noopener">Facebook</a></div>
+  <div><span class="label">Info</span><a href="#calendar">Calendar</a><a href="#enter">Enter a race</a><a href="#contact">Contact</a><a href="#privacy">Privacy policy</a><a href="https://www.facebook.com/p/Genesis-Motorsport-Australia-61568478346973/" target="_blank" rel="noopener">Facebook</a></div>
   <div><span class="label">Contact</span><p>info@superswift.racing<br>+61 7 5623 3330</p><p style="margin-top:10px;opacity:.7">© 2026 Genesis Motorsport</p></div>
 </div></footer>
 
 <script>
 (function(){
-  var pages=["series","cars","store","calendar","contact","privacy"];
+  var pages=["series","cars","store","calendar","enter","contact","privacy"];
   function show(){
     var h=(location.hash||"#series").slice(1); if(h==="drivers"){h="series"} if(pages.indexOf(h)<0) h="series";
     pages.forEach(function(p){document.getElementById("p-"+p).hidden=(p!==h)});
@@ -568,6 +667,33 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
     var pre=a.classList.contains("primary")?"I'd like to order: ":"I have a question about the ";
     if(!m.value||m.value.indexOf("I'd like to order: ")===0||m.value.indexOf("I have a question about the ")===0) m.value=pre+(a.classList.contains("primary")?item:a.getAttribute("data-item"));
   })});
+  (function(){
+    var f=document.getElementById("entry");if(!f)return;
+    var cls=document.getElementById("e-class"),rto=document.getElementById("e-rto-wrap"),dob=document.getElementById("e-dob"),g=document.getElementById("e-guardian");
+    function age(){if(!dob.value)return null;var d=new Date(dob.value),r=new Date(2027,0,30),a=r.getFullYear()-d.getFullYear();if(r<new Date(r.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
+    function upd(){rto.hidden=cls.value.indexOf("Academy")<0;var a=age();g.hidden=!(a!==null&&a<18)}
+    cls.addEventListener("change",upd);dob.addEventListener("change",upd);
+    f.addEventListener("submit",function(e){
+      e.preventDefault();var err=document.getElementById("e-err"),ok=document.getElementById("e-ok"),btn=document.getElementById("e-send");err.hidden=true;ok.hidden=true;
+      var miss=[];f.querySelectorAll("[required]").forEach(function(el){if(el.closest("[hidden]"))return;if(el.type==="checkbox"?!el.checked:!el.value.trim())miss.push(el)});
+      var a=age(),ev=f.querySelectorAll('input[name="events"]:checked'),msgs=[];
+      if(miss.length)msgs.push("Please fill in all required fields and tick both declarations.");
+      if(!ev.length)msgs.push("Please tick at least one event.");
+      if(a!==null&&a<15)msgs.push("Drivers must be at least 15 years old.");
+      if(!g.hidden&&(!document.getElementById("e-g-name").value.trim()||!document.getElementById("e-g-phone").value.trim()||!document.getElementById("e-g-ok").checked))msgs.push("Drivers under 18 need a parent or guardian's details and consent.");
+      if(!rto.hidden&&!document.getElementById("e-rto").value.trim())msgs.push("Please tell us which RTO or school you're enrolled with.");
+      if(msgs.length){err.textContent=msgs.join(" ");err.hidden=false;(miss[0]||err).focus&&(miss[0]||err).focus();return}
+      var data={};new FormData(f).forEach(function(v,k){if(k==="events")data.events=(data.events?data.events+", ":"")+v;else if(v!=="")data[k]=v});
+      data._subject="Race entry: "+data.name+" ("+(data["class"]||"")+")";data._template="table";data._replyto=data.email;
+      if(location.hostname.indexOf("superswift.racing")<0){ok.textContent="This is a preview, so nothing was sent. On the live site this entry will go to info@superswift.racing.";ok.hidden=false;return}
+      btn.disabled=true;btn.textContent="Sending...";
+      fetch("https://formsubmit.co/ajax/info@superswift.racing",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)})
+        .then(function(r){return r.json().then(function(j){if(!r.ok||j.success===false||j.success==="false")throw new Error(j.message||"Send failed");})})
+        .then(function(){f.reset();upd();ok.textContent="Thanks, your entry has been sent. We'll email you to confirm your place and entry fees.";ok.hidden=false;ok.scrollIntoView({block:"center"})})
+        .catch(function(){err.textContent="Sorry, your entry couldn't be sent. Please try again, or email info@superswift.racing.";err.hidden=false})
+        .finally(function(){btn.disabled=false;btn.textContent="Submit entry"});
+    });
+  })();
   document.getElementById("enquiry").addEventListener("submit",function(e){
     e.preventDefault(); document.getElementById("f-ok").hidden=false;
   });
