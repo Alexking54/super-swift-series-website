@@ -314,7 +314,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
   <div class="hero"><div class="wrap">
     <span class="label">Parts for the Super Swift Series</span>
     <h1>Store</h1>
-    <p>Race parts from Genesis Motorsport. Send us an order enquiry and we'll confirm stock, payment and delivery.</p>
+    <p>Race parts from Genesis Motorsport. Buy online with secure Stripe checkout, delivered within Australia. The roll cage is made to order, so please enquire first.</p>
   </div></div>
   <section><div class="wrap">
     <div class="products">
@@ -341,7 +341,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
           <p>The standard timer for the Super Swift Series. It plugs into a USB port in the car, or into a USB to cigarette lighter adaptor.</p>
           <p>Your times go to the Chequered app, currently exclusive to the Super Swift Series. The app gives you and your team sector times and comparisons across the field.</p>
           <span class="price">$129.00</span>
-          <div class="actions"><a class="btn primary order" href="#contact" data-item="Revion race timer">Enquire to order</a></div>
+          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/aFa14o710gvX7alfc0bjW02" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="Revion race timer">Ask a question</a></div>
         </div>
       </article>
       <article class="product">
@@ -357,10 +357,10 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
           <h3>5-point racing harness</h3>
           <p>A 5-point harness set with twin individual shoulder belts, made from 3" polyester webbing with drop-forged steel hardware.</p>
           <p>The shoulder belts adjust from 20" to 62" and the lap belt from 20" to 60". All belts use a pull-down lap design: pull the lap belts down and away from the centre latch and link buckle to tighten.</p>
-          <p class="avail">Available in blue, black or red.</p>
+          <p class="avail">Available in blue, black or red. Choose your colour at checkout.</p>
           <span class="price">$149.00</span>
-          <label class="opt">Colour<select class="colour"><option value="">Choose a colour</option><option>Blue</option><option>Black</option><option>Red</option></select></label>
-          <div class="actions"><a class="btn primary order" href="#contact" data-item="5-point racing harness">Enquire to order</a></div>
+          <label class="opt">Preview a colour<select class="colour"><option value="">All colours</option><option>Blue</option><option>Black</option><option>Red</option></select></label>
+          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/aFabJ2bhggvX1Q11labjW03" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="5-point racing harness">Ask a question</a></div>
         </div>
       </article>
       <article class="product">
@@ -370,7 +370,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
           <h3>Super Swift seat mount</h3>
           <p>Mounts a bucket seat to the factory seat mounts in both first and second generation Suzuki Swifts. Designed to fit most generic aftermarket slide rails.</p>
           <span class="price">$109.00</span>
-          <div class="actions"><a class="btn primary order" href="#contact" data-item="Super Swift seat mount">Enquire to order</a></div>
+          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/3cIeVe0CCcfHbqB5BqbjW01" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="Super Swift seat mount">Ask a question</a></div>
         </div>
       </article>
       <article class="product">
@@ -389,7 +389,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
             <li>Second generation (AZG), 2010 to 2017, 1.4 litre</li>
           </ul>
           <span class="price">$99.00</span>
-          <div class="actions"><a class="btn primary order" href="#contact" data-item="Steering wheel boss kit">Enquire to order</a></div>
+          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/5kQ28s0CCdjL1Q16FubjW00" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="Steering wheel boss kit">Ask a question</a></div>
         </div>
       </article>
     </div>
@@ -525,7 +525,8 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
     var t=document.getElementById("f-type"),m=document.getElementById("f-msg");
     t.value="Ordering from the store";
     var c=a.closest(".product").querySelector("select.colour"),item=a.getAttribute("data-item")+(c?(c.value?" in "+c.value.toLowerCase():" (colour: please specify blue, black or red)"):"");
-    if(!m.value||m.value.indexOf("I'd like to order: ")===0) m.value="I'd like to order: "+item;
+    var pre=a.classList.contains("primary")?"I'd like to order: ":"I have a question about the ";
+    if(!m.value||m.value.indexOf("I'd like to order: ")===0||m.value.indexOf("I have a question about the ")===0) m.value=pre+(a.classList.contains("primary")?item:a.getAttribute("data-item"));
   })});
   document.getElementById("enquiry").addEventListener("submit",function(e){
     e.preventDefault(); document.getElementById("f-ok").hidden=false;
