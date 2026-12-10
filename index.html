@@ -226,7 +226,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
       <ul class="checks">
         <li><a href="regs/super-swift-series-technical-regulations.pdf" target="_blank" rel="noopener">Technical regulations (PDF, draft 0.7)</a></li>
                 <li>Control tyres: Dunlop Direzza ZIII or Hankook Ventus RS4, 195/50R15</li>
-        <li>Entries: <a href="#enter">online entry form</a>. Championship entry is $440 and reserves your spot in every race.</li>
+        <li>Entries: <a href="#enter">online entry form</a>. Round entry is $360. Championship entry is $440, reserves your spot in every race and drops each round to $329.</li>
         <li>Sanctioned by RACERS (Racers Australia)</li>
       </ul>
     </div>
@@ -485,8 +485,8 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
         <label for="e-rto" id="e-rto-wrap" hidden>RTO or school you're enrolled with<input id="e-rto" name="rto"></label>
       </fieldset>
       <fieldset><legend>Entry type</legend>
-        <label class="tick"><input type="radio" name="entry_type" value="Championship entry ($440)" id="e-champ"> <span><strong>Championship entry, $440.</strong> Reserves your spot in every race (Races 1 to 6), makes you eligible for championship trophies, and gives you a fixed discount on each event entry. You'll pay online with Stripe after you submit this form.</span></label>
-        <label class="tick"><input type="radio" name="entry_type" value="Individual events only" id="e-single"> <span><strong>Individual events only.</strong> Enter the events you choose below, without a championship entry.</span></label>
+        <label class="tick"><input type="radio" name="entry_type" value="Championship entry ($440)" id="e-champ"> <span><strong>Championship entry, $440.</strong> Reserves your spot in every race (Races 1 to 6), makes you eligible for championship trophies, and drops each round entry from $360 to $329. You'll pay online with Stripe after you submit this form.</span></label>
+        <label class="tick"><input type="radio" name="entry_type" value="Individual events only" id="e-single"> <span><strong>Individual events only.</strong> Enter the events you choose below at $360 per round, without a championship entry.</span></label>
       </fieldset>
       <fieldset><legend>Driver</legend>
         <div class="row">
@@ -643,7 +643,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
 <script>
 (function(){
   var W3F_KEY="";
-  var CHAMP_LINK="";
+  var CHAMP_LINK="https://buy.stripe.com/cNi6oI2KKfrTdyJbZObjW07";
   function sendForm(data){
     if(!W3F_KEY)return Promise.reject(new Error("not set up"));
     data.access_key=W3F_KEY;data.from_name="superswift.racing";
