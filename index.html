@@ -226,7 +226,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
       <ul class="checks">
         <li><a href="regs/super-swift-series-technical-regulations.pdf" target="_blank" rel="noopener">Technical regulations (PDF, draft 0.7)</a></li>
                 <li>Control tyres: Dunlop Direzza ZIII or Hankook Ventus RS4, 195/50R15</li>
-        <li>Entries: <a href="#enter">online entry form</a></li>
+        <li>Entries: <a href="#enter">online entry form</a>. Championship entry is $440 and reserves your spot in every race.</li>
         <li>Sanctioned by RACERS (Racers Australia)</li>
       </ul>
     </div>
@@ -484,6 +484,10 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
         </label>
         <label for="e-rto" id="e-rto-wrap" hidden>RTO or school you're enrolled with<input id="e-rto" name="rto"></label>
       </fieldset>
+      <fieldset><legend>Entry type</legend>
+        <label class="tick"><input type="radio" name="entry_type" value="Championship entry ($440)" id="e-champ"> <span><strong>Championship entry, $440.</strong> Reserves your spot in every race (Races 1 to 6), makes you eligible for championship trophies, and gives you a fixed discount on each event entry. You'll pay online with Stripe after you submit this form.</span></label>
+        <label class="tick"><input type="radio" name="entry_type" value="Individual events only" id="e-single"> <span><strong>Individual events only.</strong> Enter the events you choose below, without a championship entry.</span></label>
+      </fieldset>
       <fieldset><legend>Driver</legend>
         <div class="row">
           <label for="e-name">Full name<input id="e-name" name="name" autocomplete="name" required></label>
@@ -639,6 +643,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
 <script>
 (function(){
   var W3F_KEY="";
+  var CHAMP_LINK="";
   function sendForm(data){
     if(!W3F_KEY)return Promise.reject(new Error("not set up"));
     data.access_key=W3F_KEY;data.from_name="superswift.racing";
@@ -684,6 +689,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
     function age(){if(!dob.value)return null;var d=new Date(dob.value),r=new Date(2027,0,30),a=r.getFullYear()-d.getFullYear();if(r<new Date(r.getFullYear(),d.getMonth(),d.getDate()))a--;return a}
     function upd(){rto.hidden=cls.value.indexOf("Academy")<0;var a=age();g.hidden=!(a!==null&&a<18)}
     cls.addEventListener("change",upd);dob.addEventListener("change",upd);
+    document.getElementById("e-champ").addEventListener("change",function(){f.querySelectorAll('input[name="events"]').forEach(function(c){if(c.value.indexOf("Race ")===0)c.checked=true})});
     function tick(v){f.querySelectorAll('input[name="events"]').forEach(function(c){if(c.value===v)c.checked=true})}
     document.querySelectorAll("a[data-event]").forEach(function(l){l.addEventListener("click",function(){tick(l.dataset.event)})});
     var q=new URLSearchParams(location.search).get("event");
@@ -693,6 +699,8 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
       var miss=[];f.querySelectorAll("[required]").forEach(function(el){if(el.closest("[hidden]"))return;if(el.type==="checkbox"?!el.checked:!el.value.trim())miss.push(el)});
       var a=age(),ev=f.querySelectorAll('input[name="events"]:checked'),msgs=[];
       if(miss.length)msgs.push("Please fill in all required fields and tick both declarations.");
+      var et=f.querySelector('input[name="entry_type"]:checked');
+      if(!et)msgs.push("Please choose championship entry or individual events.");
       if(!ev.length)msgs.push("Please tick at least one event.");
       if(a!==null&&a<15)msgs.push("Drivers must be at least 15 years old.");
       if(!g.hidden&&(!document.getElementById("e-g-name").value.trim()||!document.getElementById("e-g-phone").value.trim()||!document.getElementById("e-g-ok").checked))msgs.push("Drivers under 18 need a parent or guardian's details and consent.");
@@ -703,7 +711,12 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
       if(location.hostname.indexOf("superswift.racing")<0){ok.textContent="This is a preview, so nothing was sent. On the live site this entry will go to info@superswift.racing.";ok.hidden=false;return}
       btn.disabled=true;btn.textContent="Sending...";
       sendForm(data)
-        .then(function(){f.reset();upd();ok.textContent="Thanks, your entry has been sent. We'll email you to confirm your place and entry fees.";ok.hidden=false;ok.scrollIntoView({block:"center"})})
+        .then(function(){var champ=data.entry_type&&data.entry_type.indexOf("Championship")===0,em=data.email;f.reset();upd();
+          ok.textContent=champ?"Thanks, your entry has been sent. Now pay your $440 championship entry to lock in your spot. If you have an early bird code, enter it at checkout.":"Thanks, your entry has been sent. We'll email you to confirm your place and entry fees.";
+          if(champ){var b=document.createElement("a");b.className="btn primary";b.style.marginTop="12px";b.target="_blank";b.rel="noopener";b.textContent="Pay championship entry ↗";
+            if(CHAMP_LINK){b.href=CHAMP_LINK+"?prefilled_email="+encodeURIComponent(em)}else{b.href="#contact";b.textContent="We'll email you a payment link"}
+            ok.appendChild(document.createElement("br"));ok.appendChild(b)}
+          ok.hidden=false;ok.scrollIntoView({block:"center"})})
         .catch(function(){err.textContent="Sorry, your entry couldn't be sent. Please try again, or email info@superswift.racing.";err.hidden=false})
         .finally(function(){btn.disabled=false;btn.textContent="Submit entry"});
     });
