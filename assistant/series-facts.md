@@ -25,10 +25,6 @@ confirmed by Genesis Motorsport. When something changes, update it here and rebu
 - Later 2027 dates are to be announced.
 - Points and standings will be published on the website after each round, starting with Race 1.
 
-## Roll cages for the first half of 2027
-- The roll cage regulations come into full effect after the June race (Race 6, 5 June 2027), while the series renegotiates with Lakeside for the rounds in the second half of the year.
-- Until then, the minimum requirement is a harness bar, and only as a stand-in for fixing the harness.
-
 ## Entering
 - Enter online with the entry form at https://superswift.racing/#enter. Genesis Motorsport checks each entry and emails the driver to confirm their place.
 - Round entry: $360 per round.
@@ -47,7 +43,7 @@ confirmed by Genesis Motorsport. When something changes, update it here and rebu
 
 ## Getting a car
 - Complete race car, built and checked by Genesis Motorsport: from $9,000.
-- Conversion kit: bring your own eligible Swift and Genesis Motorsport supplies the parts to build it to the regulations. Contact the team for kit pricing.
+- Conversion kit: bring your own eligible Swift and Genesis Motorsport supplies the parts to build it to the regulations. Kit parts from $150; contact the team for a full kit price.
 - No complete cars are for sale right now. Contact the team to go on the list for the next one.
 
 ## Store (Genesis Motorsport, prices in AUD, delivered within Australia, secure Stripe checkout)
