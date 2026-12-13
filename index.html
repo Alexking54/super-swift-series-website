@@ -135,6 +135,16 @@ section + section{border-top:1px solid var(--line)}
 .timing td.rd{font:900 1.8rem/1 var(--display);width:80px}
 .timing tr:hover td{background:var(--surface)}
 
+.chat{max-width:860px;display:grid;gap:16px}
+.chat-log{display:grid;gap:12px;min-height:120px;max-height:60vh;overflow-y:auto;padding:4px 2px}
+.msg{padding:12px 16px;border:1px solid var(--line);background:var(--surface);max-width:85%;white-space:normal;overflow-wrap:anywhere}
+.msg p{margin:0 0 .6em}.msg p:last-child{margin:0}.msg ul{margin:.2em 0 .6em;padding-left:1.2em}
+.msg.me{justify-self:end;border-color:var(--accent);background:transparent}
+.msg.bot{justify-self:start;border-left:4px solid var(--accent)}
+.msg.wait{color:var(--muted);font-style:italic}
+.chat-form{display:flex;gap:10px;align-items:flex-end}
+.chat-form textarea{min-height:52px;height:52px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
 .faq{display:grid;gap:0;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line);padding:16px 0}
 .faq summary{font-weight:600;cursor:pointer}
@@ -224,7 +234,8 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
       <span class="label">For competitors</span>
       <h2>Rules &amp; documents</h2>
       <ul class="checks">
-        <li><a href="regs/super-swift-series-technical-regulations.pdf" target="_blank" rel="noopener">Technical regulations (PDF, draft 0.7)</a></li>
+        <li><a href="regs/open-cup-technical-and-safety-regulations-v1.0.pdf" target="_blank" rel="noopener">Open Cup technical and safety regulations (PDF, v1.0)</a>
+          <br><a href="#ask">Regulation question chatbot</a>. Ask a question about the regulations or the series and get an answer straight away.</li>
         <li><a href="regs/open-cup-self-scrutineering-checklist.pdf" target="_blank" rel="noopener">Open Cup self-scrutineering checklist (PDF, v1.0)</a>. Complete it before each event and bring the signed copy to scrutineering.</li>
                 <li>Control tyres: Dunlop Direzza ZIII or Hankook Ventus RS4, 195/50R15</li>
         <li>Entries: <a href="#enter">online entry form</a>. Round entry is $360. Championship entry is $440, reserves your spot in every race and drops each round to $329.</li>
@@ -298,7 +309,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
   </div></section>
 
   <section><div class="wrap">
-    <div class="sec-head"><span class="label">Spec sheet</span><h2>What's in a Super Swift</h2><p class="note">A summary of the <a href="regs/super-swift-series-technical-regulations.pdf" target="_blank" rel="noopener">technical regulations (PDF)</a>. Where they differ, the regulations apply.</p></div>
+    <div class="sec-head"><span class="label">Spec sheet</span><h2>What's in a Super Swift</h2><p class="note">A summary of the <a href="regs/open-cup-technical-and-safety-regulations-v1.0.pdf" target="_blank" rel="noopener">technical regulations (PDF)</a>. Where they differ, the regulations apply.</p></div>
     <div class="table-wrap"><table class="spec">
       <tr><th>Eligible cars</th><td>First generation (RS) 2004 to 2010 with the 1.5 litre engine, or second generation (AZG) 2010 to 2017 with the 1.4 litre engine. Manual or automatic. Swift Sport not eligible.</td></tr>
       <tr><th>Safety</th><td>Safety cage with at least 6 mounting points, 5-point harness mounted to the cage, airbags removed. Cage specification as set out in the regulations.</td></tr>
@@ -579,7 +590,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
         <label class="tick"><input type="checkbox" id="e-g-ok" name="guardian_consent" value="Yes"> I am the parent or guardian of this driver and I consent to them entering the Super Swift Series.</label>
       </fieldset>
       <fieldset><legend>Declaration</legend>
-        <label class="tick"><input type="checkbox" id="e-d1" name="read_regulations" value="Yes" required> I have read the <a href="regs/super-swift-series-technical-regulations.pdf" target="_blank" rel="noopener">technical regulations</a> and my car will comply at scrutineering.</label>
+        <label class="tick"><input type="checkbox" id="e-d1" name="read_regulations" value="Yes" required> I have read the <a href="regs/open-cup-technical-and-safety-regulations-v1.0.pdf" target="_blank" rel="noopener">technical regulations</a> and my car will comply at scrutineering.</label>
         <label class="tick"><input type="checkbox" id="e-d2" name="accepts_risk" value="Yes" required> I understand motor racing is dangerous, and I will follow the directions of officials and the rules of the event.</label>
         <label for="e-msg">Anything else we should know? (optional)<textarea id="e-msg" name="message"></textarea></label>
       </fieldset>
@@ -630,6 +641,34 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
   </div></section>
 </div>
 
+<!-- ============ ASK ============ -->
+<div class="page" id="p-ask" hidden>
+  <div class="hero"><div class="wrap">
+    <span class="label">For competitors</span>
+    <h1>Regulation question chatbot</h1>
+    <p>Ask about the Super Swift Open Cup regulations, entering, the calendar or the store. Answers come from the current regulations, published bulletins and series information.</p>
+  </div></div>
+  <section><div class="wrap">
+    <div class="chat">
+      <div class="chips" id="ask-chips">
+        <button type="button" class="btn sm">Which Swifts are eligible?</button>
+        <button type="button" class="btn sm">What tyres can I use?</button>
+        <button type="button" class="btn sm">What safety gear do I need?</button>
+        <button type="button" class="btn sm">How much does it cost to enter?</button>
+      </div>
+      <div class="chat-log" id="ask-log" aria-live="polite">
+        <div class="msg bot"><p>Hi! Ask me a question about the Super Swift Series and I'll answer from the regulations. If I can't help, email the team at <a href="mailto:info@superswift.racing">info@superswift.racing</a>.</p></div>
+      </div>
+      <form class="chat-form" id="ask-form">
+        <label class="sr" for="ask-q" style="position:absolute;left:-9999px">Your question</label>
+        <textarea id="ask-q" maxlength="1500" placeholder="Type your question" required></textarea>
+        <button class="btn primary" type="submit">Ask</button>
+      </form>
+      <p class="note">The chatbot can make mistakes. The <a href="regs/open-cup-technical-and-safety-regulations-v1.0.pdf" target="_blank" rel="noopener">regulations (PDF)</a> and bulletins are the final word, and scrutineers decide on the day. For anything it can't answer, email <a href="mailto:info@superswift.racing">info@superswift.racing</a>. Please don't enter personal details.</p>
+    </div>
+  </div></section>
+</div>
+
 <!-- ============ PRIVACY ============ -->
 <div class="page" id="p-privacy" hidden>
   <div class="hero"><div class="wrap">
@@ -666,7 +705,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
 
 <footer><div class="wrap">
   <div><span class="label">Super Swift Series</span><p>One-make Suzuki Swift racing at Lakeside Park, run by Genesis Motorsport.</p></div>
-  <div><span class="label">Racing</span><a href="#series">The series</a><a href="#cars">Buy a race car</a><a href="#store">Store</a><a href="regs/super-swift-series-technical-regulations.pdf" target="_blank" rel="noopener">Technical regulations</a><a href="https://genesismotorsport.au/" target="_blank" rel="noopener">RTOs &amp; schools ↗</a></div>
+  <div><span class="label">Racing</span><a href="#series">The series</a><a href="#cars">Buy a race car</a><a href="#store">Store</a><a href="regs/open-cup-technical-and-safety-regulations-v1.0.pdf" target="_blank" rel="noopener">Technical regulations</a><a href="#ask">Regulation chatbot</a><a href="https://genesismotorsport.au/" target="_blank" rel="noopener">RTOs &amp; schools ↗</a></div>
   <div><span class="label">Info</span><a href="#calendar">Calendar</a><a href="#enter">Enter a race</a><a href="#contact">Contact</a><a href="#privacy">Privacy policy</a><a href="https://www.facebook.com/p/Genesis-Motorsport-Australia-61568478346973/" target="_blank" rel="noopener">Facebook</a></div>
   <div><span class="label">Contact</span><p>info@superswift.racing<br>+61 7 5623 3330</p><p style="margin-top:10px;opacity:.7">© 2026 Genesis Motorsport</p></div>
 </div></footer>
@@ -675,6 +714,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
 (function(){
   var W3F_KEY="";
   var CHAMP_LINK="https://buy.stripe.com/cNi6oI2KKfrTdyJbZObjW07";
+  var ASK_API=""; // address of the chatbot service (Cloudflare Worker); empty = chatbot off
   function sendForm(data){
     if(!W3F_KEY)return Promise.reject(new Error("not set up"));
     data.access_key=W3F_KEY;data.from_name="superswift.racing";
@@ -684,7 +724,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
       .finally(function(){clearTimeout(t)});
   }
   window.__sendForm=sendForm;
-  var pages=["series","cars","store","calendar","enter","contact","privacy"];
+  var pages=["series","cars","store","calendar","enter","contact","ask","privacy"];
   function show(){
     var h=(location.hash||"#series").slice(1); if(h==="drivers"){h="series"} if(pages.indexOf(h)<0) h="series";
     pages.forEach(function(p){document.getElementById("p-"+p).hidden=(p!==h)});
@@ -762,6 +802,39 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
       .catch(function(){ok.textContent="Sorry, your enquiry couldn't be sent. Please email info@superswift.racing or call +61 7 5623 3330.";ok.hidden=false})
       .finally(function(){btn.disabled=false});
   });
+  (function(){
+    var log=document.getElementById("ask-log"),form=document.getElementById("ask-form"),q=document.getElementById("ask-q"),btn=form.querySelector("button"),history=[],EMAIL="info@superswift.racing";
+    function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+    function fmt(t){
+      var h=esc(t).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+        .replace(/(https?:\/\/[^\s<)]+[^\s<).,])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')
+        .replace(/([\w.+-]+@[\w-]+\.[\w.]+\w)/g,'<a href="mailto:$1">$1</a>');
+      var out="",para=[],list=[],bul=/^\s*(?:[-*•]|\d+[.)])\s+/;
+      function flush(){if(para.length)out+="<p>"+para.join("<br>")+"</p>";if(list.length)out+="<ul>"+list.map(function(l){return "<li>"+l+"</li>"}).join("")+"</ul>";para=[];list=[]}
+      h.split("\n").forEach(function(l){
+        if(!l.trim()){flush();return}
+        if(bul.test(l)){if(para.length){var keep=list;list=[];flush();list=keep}list.push(l.replace(bul,""))}
+        else{if(list.length)flush();para.push(l)}
+      });flush();return out;
+    }
+    function add(cls,html){var d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+    var fallback="Sorry, I can't answer right now. Please email the team at "+EMAIL+".";
+    function ask(text){
+      text=text.trim();if(!text||btn.disabled)return;
+      add("me","<p>"+esc(text)+"</p>");history.push({role:"user",content:text});q.value="";
+      if(!ASK_API){add("bot",fmt("The chatbot isn't switched on yet. Please email the team at "+EMAIL+" and we'll answer your question."));history.pop();return}
+      var w=add("bot wait","<p>Checking the regulations...</p>");btn.disabled=true;
+      var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},90000);
+      fetch(ASK_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-12)}),signal:ctl.signal})
+        .then(function(r){return r.json().catch(function(){return {}})})
+        .then(function(j){var a=(j&&j.reply)||fallback;w.className="msg bot";w.innerHTML=fmt(a);if(j&&j.reply)history.push({role:"assistant",content:a});else history.pop()})
+        .catch(function(){w.className="msg bot";w.innerHTML=fmt(fallback);history.pop()})
+        .finally(function(){clearTimeout(t);btn.disabled=false;log.scrollTop=log.scrollHeight;q.focus()});
+    }
+    form.addEventListener("submit",function(e){e.preventDefault();ask(q.value)});
+    q.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask(q.value)}});
+    document.querySelectorAll("#ask-chips button").forEach(function(b){b.addEventListener("click",function(){ask(b.textContent)})});
+  })();
 })();
 </script>
 

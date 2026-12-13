@@ -1,0 +1,4 @@
+name = "superswift-ask"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+# Add the API key as a secret: npx wrangler secret put ANTHROPIC_API_KEY

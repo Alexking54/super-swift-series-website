@@ -1,0 +1,10 @@
+{
+  "_note": "Regulations the chatbot reads. Add or replace a PDF in regs/, list it here, then rebuild the site. Only list documents that are released to the public.",
+  "regulations": [
+    {
+      "title": "Super Swift Open Cup Technical and Safety Regulations, Version 1.0 (8 December 2026)",
+      "pdf": "regs/open-cup-technical-and-safety-regulations-v1.0.pdf",
+      "applies_to": "Super Swift Open Cup (privateers), 2027 season"
+    }
+  ]
+}
