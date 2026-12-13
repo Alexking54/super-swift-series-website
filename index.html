@@ -714,7 +714,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
 (function(){
   var W3F_KEY="";
   var CHAMP_LINK="https://buy.stripe.com/cNi6oI2KKfrTdyJbZObjW07";
-  var ASK_API=""; // address of the chatbot service (Cloudflare Worker); empty = chatbot off
+  var ASK_API="https://superswift-ask.alex-king54.workers.dev/"; // address of the chatbot service (Cloudflare Worker); empty = chatbot off
   function sendForm(data){
     if(!W3F_KEY)return Promise.reject(new Error("not set up"));
     data.access_key=W3F_KEY;data.from_name="superswift.racing";
