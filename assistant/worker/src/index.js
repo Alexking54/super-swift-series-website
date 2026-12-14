@@ -7,9 +7,11 @@
 //   ANTHROPIC_API_KEY  secret, required
 //   ALLOWED_ORIGINS    optional, comma separated (default: the superswift.racing addresses)
 //   KNOWLEDGE_URL      optional (default: https://superswift.racing/assistant/knowledge.md)
+//   STRIPE_SECRET_KEY  secret, for the store cart (POST /checkout), see checkout.js
 import Anthropic from "@anthropic-ai/sdk";
+import { cleanCart, createCheckout } from "./checkout.js";
 
-const DEFAULT_ORIGINS = "https://superswift.racing,https://www.superswift.racing";
+const DEFAULT_ORIGINS = "https://superswift.racing,https://www.superswift.racing,https://genesismotorsport.au,https://www.genesismotorsport.au";
 const DEFAULT_KNOWLEDGE_URL = "https://superswift.racing/assistant/knowledge.md";
 const EMAIL = "info@superswift.racing";
 const FALLBACK_REPLY = `Sorry, I can't answer that right now. Please email the team at ${EMAIL}.`;
@@ -104,6 +106,18 @@ export default {
     } catch {
       return json({ error: "Bad request" }, 400, okOrigin);
     }
+
+    if (new URL(request.url).pathname === "/checkout") {
+      const items = cleanCart(body && body.items);
+      if (!items) return json({ error: "Bad cart" }, 400, okOrigin);
+      try {
+        return json({ url: await createCheckout(items, env, okOrigin) }, 200, okOrigin);
+      } catch (error) {
+        console.error(error);
+        return json({ error: "Checkout unavailable" }, 502, okOrigin);
+      }
+    }
+
     const messages = cleanMessages(body && body.messages);
     if (!messages) return json({ error: "Bad request" }, 400, okOrigin);
 

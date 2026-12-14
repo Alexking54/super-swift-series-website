@@ -54,6 +54,17 @@ nav a[aria-current="page"]{opacity:1;border-color:var(--accent)}
 .btn{display:inline-flex;align-items:center;gap:.5em;font:700 1rem/1 var(--body);text-decoration:none;padding:.85em 1.3em;border:2px solid currentColor;border-radius:2px;cursor:pointer;background:none;color:inherit}
 .btn.primary{background:var(--gold);color:var(--accent-ink);border-color:#c9b576}
 .btn.sm{padding:.55em .9em;font-size:.9rem}
+.colour-pick{display:flex;align-items:center;gap:8px;font-weight:600}.colour-pick select{width:auto;padding:.5em .6em}
+.cart-fab{position:fixed;right:20px;bottom:20px;z-index:50;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.cart-fab b{background:var(--accent-ink);color:var(--accent);border-radius:999px;padding:.1em .55em;font-size:.85rem}
+#cart{border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:0;width:min(520px,94vw);max-height:90vh}
+#cart::backdrop{background:rgba(0,0,0,.6)}
+#cart .in{padding:24px;display:grid;gap:14px}
+#cart .head{display:flex;justify-content:space-between;align-items:center}
+#cart .x{background:none;border:0;color:inherit;font-size:1.6rem;cursor:pointer;line-height:1}
+.cart-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.cart-row .qty{display:flex;align-items:center;gap:6px}.cart-row .qty button{width:30px;height:30px;border:1px solid var(--line);background:var(--surface);color:inherit;cursor:pointer}
+.cart-sum{display:grid;grid-template-columns:1fr auto;gap:6px}.cart-sum .tot{font-weight:700;font-size:1.1rem}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 /* hero */
@@ -334,7 +345,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
   <div class="hero"><div class="wrap">
     <span class="label">Parts for the Super Swift Series</span>
     <h1>Store</h1>
-    <p>Race parts from Genesis Motorsport. Buy online with secure Stripe checkout, delivered within Australia. The roll cage is made to order, so please enquire first.</p>
+    <p>Race parts from Genesis Motorsport. Add parts to your cart and pay with secure Stripe checkout. Delivery within Australia is capped at $30 per order and free on orders of $200 or more, or pick up free from the Gold Coast. The roll cage is made to order, so please enquire first.</p>
   </div></div>
   <section><div class="wrap">
     <div class="products">
@@ -361,7 +372,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
           <p>The standard timer for the Super Swift Series. It plugs into a USB port in the car, or into a USB to cigarette lighter adaptor.</p>
           <p>Your times go to the Chequered app, currently exclusive to the Super Swift Series. The app gives you and your team sector times and comparisons across the field.</p>
           <span class="price">$129.00</span>
-          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/aFa14o710gvX7alfc0bjW02" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="Revion race timer">Ask a question</a></div>
+          <div class="actions"><button type="button" class="btn primary add" data-sku="timer" data-name="Revion race timer" data-price="129" data-ship="8">Add to cart</button><a class="btn order" href="#contact" data-item="Revion race timer">Ask a question</a></div>
         </div>
       </article>
       <article class="product">
@@ -380,7 +391,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
           <p class="avail">Available in blue, black or red. Choose your colour at checkout.</p>
           <span class="price">$149.00</span>
           <label class="opt">Preview a colour<select class="colour"><option value="">All colours</option><option>Blue</option><option>Black</option><option>Red</option></select></label>
-          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/aFabJ2bhggvX1Q11labjW03" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="5-point racing harness">Ask a question</a></div>
+          <div class="actions"><label class="colour-pick">Colour <select class="harness-colour" aria-label="Harness colour"><option value="">Choose</option><option>Blue</option><option>Black</option><option>Red</option></select></label><button type="button" class="btn primary add" data-sku="harness" data-name="5-point racing harness" data-price="149" data-ship="15">Add to cart</button><a class="btn order" href="#contact" data-item="5-point racing harness">Ask a question</a></div>
         </div>
       </article>
       <article class="product" id="seat-mount">
@@ -390,7 +401,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
           <h3>Super Swift seat mount</h3>
           <p>Mounts a bucket seat to the factory seat mounts in both first and second generation Suzuki Swifts. Designed to fit most generic aftermarket slide rails.</p>
           <span class="price">$109.00</span>
-          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/3cIeVe0CCcfHbqB5BqbjW01" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="Super Swift seat mount">Ask a question</a></div>
+          <div class="actions"><button type="button" class="btn primary add" data-sku="seat-mount" data-name="Super Swift seat mount" data-price="109" data-ship="25">Add to cart</button><a class="btn order" href="#contact" data-item="Super Swift seat mount">Ask a question</a></div>
         </div>
       </article>
       <article class="product">
@@ -400,7 +411,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
           <h3>Seat sliders</h3>
           <p>A pair of seat slider rails with adjuster handle. Compatible with the <a href="#store" class="jump" data-target="seat-mount">Super Swift seat mount</a>.</p>
           <span class="price">$79.00</span>
-          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/8x25kE0CC0wZ66h5BqbjW05" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="Seat sliders">Ask a question</a></div>
+          <div class="actions"><button type="button" class="btn primary add" data-sku="seat-sliders" data-name="Seat sliders" data-price="79" data-ship="15">Add to cart</button><a class="btn order" href="#contact" data-item="Seat sliders">Ask a question</a></div>
         </div>
       </article>
       <article class="product">
@@ -419,7 +430,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
             <li>Second generation (AZG), 2010 to 2017, 1.4 litre</li>
           </ul>
           <span class="price">$99.00</span>
-          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/5kQ28s0CCdjL1Q16FubjW00" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="Steering wheel boss kit">Ask a question</a></div>
+          <div class="actions"><button type="button" class="btn primary add" data-sku="boss-kit" data-name="Steering wheel boss kit" data-price="99" data-ship="15">Add to cart</button><a class="btn order" href="#contact" data-item="Steering wheel boss kit">Ask a question</a></div>
         </div>
       </article>
       <article class="product">
@@ -429,7 +440,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
           <h3>Revion Sports Wheel</h3>
           <p>A 350mm deep-dish three-spoke sports wheel with a suede-look grip and a yellow centre marker, so you always know where straight ahead is. Standard 6-bolt mounting, to pair with our steering wheel boss kit.</p>
           <span class="price">$139.00</span>
-          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/fZueVe3OO0wZamxd3SbjW08" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="Revion Sports Wheel">Ask a question</a></div>
+          <div class="actions"><button type="button" class="btn primary add" data-sku="sports-wheel" data-name="Revion Sports Wheel" data-price="139" data-ship="15">Add to cart</button><a class="btn order" href="#contact" data-item="Revion Sports Wheel">Ask a question</a></div>
         </div>
       </article>
       <article class="product">
@@ -440,7 +451,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
           <p>This LED rain light features 72 bright red LEDs for use on race cars during periods of reduced visibility and rain. An LED rain light significantly increases your visibility to other cars on the race track.</p>
           <p>Size: 106 x 65.8 x 20mm. Meets the series rain light minimum of 100 x 60mm.</p>
           <span class="price">$79.00</span>
-          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/eVq7sM1GG2F7eCN6FubjW04" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="72 LED rain light">Ask a question</a></div>
+          <div class="actions"><button type="button" class="btn primary add" data-sku="rain-light" data-name="72 LED rain light" data-price="79" data-ship="8">Add to cart</button><a class="btn order" href="#contact" data-item="72 LED rain light">Ask a question</a></div>
         </div>
       </article>
       <article class="product">
@@ -454,7 +465,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
             <li>2x TOW stickers (red triangle) for the front and rear tow points</li>
           </ul>
           <span class="price">$20.00</span>
-          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/eVq14o998djLdyJd3SbjW06" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="Safety sticker pack">Ask a question</a></div>
+          <div class="actions"><button type="button" class="btn primary add" data-sku="sticker-pack" data-name="Safety sticker pack" data-price="20" data-ship="0">Add to cart</button><a class="btn order" href="#contact" data-item="Safety sticker pack">Ask a question</a></div>
         </div>
       </article>
       <article class="product">
@@ -474,7 +485,7 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
           </ul>
           <p>Mark it with our safety sticker pack.</p>
           <span class="price">$89.00</span>
-          <div class="actions"><a class="btn primary" href="https://buy.stripe.com/14AbJ2clkfrTcuF8NCbjW09" target="_blank" rel="noopener">Buy now ↗</a><a class="btn order" href="#contact" data-item="Engine Kill Switch Kit">Ask a question</a></div>
+          <div class="actions"><button type="button" class="btn primary add" data-sku="kill-switch" data-name="Engine Kill Switch Kit" data-price="89" data-ship="8">Add to cart</button><a class="btn order" href="#contact" data-item="Engine Kill Switch Kit">Ask a question</a></div>
         </div>
       </article>
     </div>
@@ -710,6 +721,16 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
   <div><span class="label">Contact</span><p>info@superswift.racing<br>+61 7 5623 3330</p><p style="margin-top:10px;opacity:.7">© 2026 Genesis Motorsport</p></div>
 </div></footer>
 
+<button type="button" class="btn primary cart-fab" id="cart-open" hidden>Cart <b id="cart-count">0</b></button>
+<dialog id="cart" aria-label="Your cart"><div class="in">
+  <div class="head"><h2 style="font-size:1.6rem">Your cart</h2><button type="button" class="x" id="cart-close" aria-label="Close cart">×</button></div>
+  <div id="cart-items"></div>
+  <div class="cart-sum" id="cart-sum"></div>
+  <p class="note" id="cart-note"></p>
+  <div class="err" id="cart-err" hidden></div>
+  <button type="button" class="btn primary" id="cart-checkout">Checkout ↗</button>
+  <button type="button" class="btn sm" id="cart-more">Keep shopping</button>
+</div></dialog>
 <script>
 (function(){
   var W3F_KEY="";
@@ -734,6 +755,46 @@ footer .label{color:var(--accent);margin-bottom:10px;display:block}
     window.scrollTo(0,0);
   }
   window.addEventListener("hashchange",show); show();
+  (function(){
+    var API="https://superswift-ask.alex-king54.workers.dev/checkout",KEY="ssCart",CAP=30,FREE=200;
+    var dlg=document.getElementById("cart"),fab=document.getElementById("cart-open"),err=document.getElementById("cart-err"),go=document.getElementById("cart-checkout");
+    var cart=[];try{cart=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+    function money(n){return "$"+n.toFixed(2)}
+    function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}render()}
+    function render(){
+      var n=0,sub=0,ship=0,box=document.getElementById("cart-items");box.innerHTML="";
+      cart.forEach(function(it,i){n+=it.qty;sub+=it.price*it.qty;ship+=it.ship*it.qty;
+        var r=document.createElement("div");r.className="cart-row";
+        var nm=document.createElement("div");nm.textContent=it.name+(it.colour?" ("+it.colour+")":"");
+        var q=document.createElement("div");q.className="qty";
+        var m=document.createElement("button");m.type="button";m.textContent="−";m.setAttribute("aria-label","One less");m.onclick=function(){it.qty--;if(it.qty<1)cart.splice(i,1);save()};
+        var c=document.createElement("span");c.textContent=it.qty;
+        var p=document.createElement("button");p.type="button";p.textContent="+";p.setAttribute("aria-label","One more");p.onclick=function(){if(it.qty<10)it.qty++;save()};
+        q.append(m,c,p);var pr=document.createElement("div");pr.textContent=money(it.price*it.qty);r.append(nm,q,pr);box.appendChild(r)});
+      if(!cart.length)box.innerHTML='<p class="note">Your cart is empty.</p>';
+      var del=sub>=FREE?0:Math.min(ship,CAP);
+      document.getElementById("cart-sum").innerHTML=cart.length?'<span>Subtotal</span><span>'+money(sub)+'</span><span>Delivery within Australia</span><span>'+(del?money(del):"Free")+'</span><span class="tot">Total</span><span class="tot">'+money(sub+del)+'</span>':"";
+      document.getElementById("cart-note").textContent=cart.length?("You can choose free pickup from the Gold Coast at checkout instead."+(sub<FREE?" Spend "+money(FREE-sub)+" more for free delivery.":"")):"";
+      document.getElementById("cart-count").textContent=n;fab.hidden=!n;go.disabled=!cart.length;
+    }
+    function open(){err.hidden=true;render();if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")}
+    document.querySelectorAll(".add").forEach(function(b){b.addEventListener("click",function(){
+      var colour="";if(b.dataset.sku==="harness"){var sel=b.parentNode.querySelector(".harness-colour");colour=sel.value;if(!colour){sel.focus();sel.style.outline="2px solid #e31e24";return}sel.style.outline=""}
+      var it=cart.filter(function(x){return x.sku===b.dataset.sku&&(x.colour||"")===colour})[0];
+      if(it){if(it.qty<10)it.qty++}else cart.push({sku:b.dataset.sku,name:b.dataset.name,price:+b.dataset.price,ship:+b.dataset.ship,colour:colour||undefined,qty:1});
+      save();open()})});
+    fab.onclick=open;document.getElementById("cart-close").onclick=function(){dlg.close()};document.getElementById("cart-more").onclick=function(){dlg.close();location.hash="#store"};
+    go.onclick=function(){
+      err.hidden=true;go.disabled=true;go.textContent="Opening checkout...";
+      fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({items:cart.map(function(it){return {sku:it.sku,qty:it.qty,colour:it.colour}})})})
+        .then(function(r){return r.json()}).then(function(j){if(!j.url)throw new Error();location.href=j.url})
+        .catch(function(){err.textContent="Sorry, checkout isn't available right now. Please try again, or email info@superswift.racing with your order.";err.hidden=false;go.disabled=false;go.textContent="Checkout ↗"});
+    };
+    if(/[?&]order=thanks/.test(location.search)){cart=[];save();history.replaceState(null,"",location.pathname+"#store");
+      var t=document.createElement("div");t.className="ok";t.style.margin="0 0 20px";t.textContent="Thanks for your order! Stripe has emailed your receipt. If you chose pickup, we'll contact you to arrange a time.";
+      var w=document.querySelector("#p-store section .wrap");if(w)w.insertBefore(t,w.firstChild)}
+    render();
+  })();
   document.querySelectorAll("a.jump").forEach(function(a){a.addEventListener("click",function(e){
     var t=document.getElementById(a.dataset.target);if(!t)return;
     if(location.hash===a.getAttribute("href")){e.preventDefault();t.scrollIntoView({behavior:"smooth",block:"start"})}
